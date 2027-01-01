@@ -2,11 +2,9 @@
    STYLESM.CSS - Estilos específicos de SOBRE MI
    ============================================================ */
 
-/* Fondo con capa semitransparente para que el texto sea legible */
+/* Fondo heredado de common.css (azul oscuro profundo) */
 body {
-    background-color: #1a1a1a;
-    background-image: linear-gradient(135deg, #1a1a1a 0%, #2e2e2e 50%, #1a1a1a 100%);
-    color: #f0f0f0;
+    color: var(--text);
     min-height: 100vh;
 }
 
@@ -28,7 +26,8 @@ body {
 #img-sobre-mi {
     width: 100%;
     max-width: 280px;
-    border: 3px solid rgba(255, 255, 255, 0.3);
+    border: 2px solid var(--line-frost);
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.22);
     object-fit: cover;
     border-radius: 8px;
 }
@@ -41,14 +40,15 @@ body {
 }
 
 #texto h2 {
+    font-family: var(--font-head);
     font-size: 1.6rem;
     margin-bottom: 6px;
-    color: #ffffff;
+    color: var(--ice-white);
 }
 
 #texto h3 {
     font-size: 1rem;
-    color: #cccccc;
+    color: var(--frost);
     margin-bottom: 16px;
 }
 
@@ -56,10 +56,10 @@ body {
     color: #e0e0e0;
 }
 
-/* ---------- SECCIÓN CONOCIMIENTOS (3 columnas para 6 tarjetas) ---------- */
+/* ---------- SECCIÓN CONOCIMIENTOS (4 columnas para 8 tarjetas) ---------- */
 #conocimientos {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     width: 92%;
     margin: 30px auto 0;
     gap: 24px;
@@ -80,23 +80,27 @@ body {
 }
 
 .lenguajes {
-    background-color: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: linear-gradient(180deg, #132038 0%, #0c1526 100%);
+    border: 1px solid var(--line);
     border-radius: 12px;
     padding: 20px;
     text-align: center;
-    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.25s ease;
 }
 
 .lenguajes:hover {
     transform: scale(1.05);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
-    background-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 20px rgba(56, 189, 248, 0.18);
+    background: linear-gradient(180deg, #1a2c4d 0%, #111d34 100%);
+    border-color: var(--line-frost);
 }
 
 .lenguajes img {
     width: 55%;
     max-width: 100px;
+    height: 90px;
+    object-fit: contain;
     margin-bottom: 10px;
 }
 

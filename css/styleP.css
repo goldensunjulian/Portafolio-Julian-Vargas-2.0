@@ -3,9 +3,7 @@
    ============================================================ */
 
 body {
-    background-color: #1a1a1a;
-    background-image: linear-gradient(135deg, #1a1a1a 0%, #2e2e2e 50%, #1a1a1a 100%);
-    color: #f0f0f0;
+    color: var(--text);
     min-height: 100vh;
 }
 
@@ -13,8 +11,8 @@ body {
 #titulo {
     text-align: center;
     padding: 50px 20px;
-    background: linear-gradient(135deg, #0f0f0f 0%, #1c1c2e 50%, #0f0f0f 100%);
-    border-bottom: 2px solid rgba(255, 255, 255, 0.15);
+    background: linear-gradient(135deg, #080e1a 0%, #13223d 50%, #080e1a 100%);
+    border-bottom: 1px solid var(--line-frost);
     position: relative;
     overflow: hidden;
 }
@@ -24,18 +22,28 @@ body {
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(ellipse at center, rgba(80, 80, 180, 0.2) 0%, transparent 70%);
+    background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.22) 0%, transparent 70%);
     pointer-events: none;
 }
 
+#titulo header {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    position: static;
+    backdrop-filter: none;
+}
+
 #titulo h1 {
+    font-family: var(--font-head);
     font-size: 2.8rem;
-    font-weight: 800;
-    color: #ffffff;
+    font-weight: 700;
+    color: var(--ice-white);
     letter-spacing: 3px;
     text-transform: uppercase;
-    text-shadow: 0 0 20px rgba(150, 150, 255, 0.5);
+    text-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
     position: relative;
+    z-index: 2;
 }
 
 /* ---------- GRILLA DE PROYECTOS ---------- */
@@ -49,28 +57,36 @@ body {
 }
 
 #proyectos div {
-    background: linear-gradient(135deg, #1e3a5f 0%, #0d2137 100%);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 12px;
+    background: linear-gradient(180deg, #132038 0%, #0c1526 100%);
+    border: 1px solid var(--line);
+    border-radius: 14px;
     text-align: center;
     padding: 24px 16px;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
 }
 
 #proyectos div:hover {
-    transform: scale(1.05);
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+    transform: translateY(-5px);
+    background: linear-gradient(180deg, #1a2c4d 0%, #111d34 100%);
+    border-color: var(--line-frost);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.52), 0 0 22px rgba(56, 189, 248, 0.22);
 }
 
 #proyectos div h1 {
     font-size: 1.2rem;
-    color: #ffffff;
+    color: var(--text);
     margin-bottom: 12px;
+    transition: color 0.2s ease;
+}
+
+#proyectos div:hover h1 {
+    color: var(--frost-bright);
 }
 
 #proyectos div h4 {
     font-size: 0.9rem;
-    color: #cccccc;
+    color: var(--muted);
     margin-top: 10px;
     font-weight: normal;
     line-height: 1.5;
@@ -85,13 +101,15 @@ body {
     width: 60px;
     height: 60px;
     border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, 0.3);
+    border: 2px solid var(--line-frost);
     object-fit: cover;
-    transition: transform 0.3s ease;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 #proyectos div img:hover {
-    transform: scale(1.15);
+    transform: scale(1.12);
+    border-color: var(--frost-bright);
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
 }
 
 /* ---------- FOOTER ---------- */
